@@ -11,6 +11,10 @@ int main() {
     std::string command;
     std::getline(std::cin, command);
     if (command == "exit") break;
+    if (command.starts_with("echo")) {
+      auto istream = command.substr(5);
+      printf("%s\n", istream);
+    }
     printf("%s: command not found\n", command.c_str());
   }
 }
