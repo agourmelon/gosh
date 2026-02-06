@@ -3,12 +3,14 @@
 
 int main() {
   // Flush after every std::cout / std:cerr
-  std::cout << std::unitbuf;
-  std::cerr << std::unitbuf;
+  while (true) {
+    std::cout << std::unitbuf;
+    std::cerr << std::unitbuf;
 
-  std::cout << "$ ";
+    std::cout << "$ ";
 
-  std::string command;
-  std::getline(std::cin, command);
-  printf("%s: command not found\n", command.c_str());
+    std::string command;
+    std::getline(std::cin, command);
+    printf("%s: command not found\n", command.c_str());
+  }
 }
