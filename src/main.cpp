@@ -13,7 +13,7 @@ int main() {
     if (command == "exit") break;
     if (command.starts_with("echo")) {
       auto istream = command.substr(5);
-      printf("%s\n", istream);
+      printf("%s\n", istream.c_str());
     }
     printf("%s: command not found\n", command.c_str());
   }
