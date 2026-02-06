@@ -15,6 +15,6 @@ int main() {
       auto istream = command.substr(5);
       printf("%s\n", istream.c_str());
     }
-    printf("%s: command not found\n", command.c_str());
+    else printf("%s: command not found\n", command.c_str());
   }
 }
