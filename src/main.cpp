@@ -10,5 +10,5 @@ int main() {
 
   std::string command;
   std::getline(std::cin, command);
-  printf("{}: command not found", command);
+  printf("%s: command not found", command);
 }
