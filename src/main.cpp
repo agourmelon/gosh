@@ -1,20 +1,29 @@
 #include <iostream>
 #include <string>
+#include <array>
+#include <map>
+#include <functional>
+#include "commands.h"
+
 
 int main() {
   while (true) {
     std::cout << std::unitbuf;
     std::cerr << std::unitbuf;
 
-    std::cout << "$ ";
+    std::cout << PROMPT_START;
 
-    std::string command;
-    std::getline(std::cin, command);
-    if (command == "exit") break;
-    if (command.starts_with("echo")) {
-      auto istream = command.substr(5);
-      printf("%s\n", istream.c_str());
+    std::string prompt;
+    std::getline(std::cin, prompt);
+    std::size_t first_word_end_pos = prompt.find_first_of(" ");
+    auto command_name = prompt.substr(0, first_word_end_pos);
+    auto args = prompt.substr(first_word_end_pos + 1);
+    if (command_name == "exit") break;
+    if (!COMMANDS.contains(command_name)) 
+      printf("%s: command not found\n", command_name.c_str());
+    else {
+      auto answer = COMMANDS.at(command_name)(args);
+      printf(answer.c_str());
     }
-    else printf("%s: command not found\n", command.c_str());
   }
 }
