@@ -5,8 +5,8 @@
 
 constexpr auto PROMPT_START = "$ ";
 
-constexpr std::string execute_echo(std::string args);
-constexpr std::string execute_type(std::string args);
+const std::string execute_echo(const std::string& args);
+const std::string execute_type(const std::string& args);
 
 using command_t = std::function<std::string(std::string)>;
 
