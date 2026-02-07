@@ -21,7 +21,7 @@ int main() {
       printf("%s: command not found\n", command_name.c_str());
     else {
       auto answer = COMMANDS.at(command_name)(args);
-      printf(answer.c_str());
+      printf("%s\n", answer.c_str());
     }
   }
 }
