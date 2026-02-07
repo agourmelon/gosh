@@ -1,5 +1,7 @@
 #pragma once
 #include <string>
+#include <map>
+#include <functional>
 
 constexpr auto PROMPT_START = "$ ";
 
