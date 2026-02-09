@@ -30,7 +30,7 @@ const std::string execute_type(const std::string &args)
         {
             const std::filesystem::path executable_path{dirname + "/" + args};
             if (std::filesystem::exists(executable_path))
-                return executable_path;
+                return args + " is " + executable_path.c_str();
         }
         return args + ": not found";
     }
