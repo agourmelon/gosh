@@ -5,6 +5,8 @@
 #include <string>
 #include <vector>
 
+namespace fs = std::filesystem;
+
 #ifdef _WIN32
 const char OS_PATHSEP(';');
 #else
@@ -28,10 +30,10 @@ const std::string execute_type(const std::string &args)
         std::string dirname;
         while (std::getline(dirnames, dirname, OS_PATHSEP))
         {
-            const std::filesystem::path executable_path{dirname + "/" + args};
+            const fs::path executable_path{dirname + "/" + args};
             if (
-                std::filesystem::exists(executable_path) &&
-                (std::filesystem::status(executable_path).permissions() & std::filesystem::perms::owner_exec) == std::filesystem::perms::owner_exec)
+                fs::exists(executable_path) &&
+                (fs::status(executable_path).permissions() & fs::perms::owner_exec) == fs::perms::owner_exec)
             {
                 return args + " is " + executable_path.c_str();
             }
