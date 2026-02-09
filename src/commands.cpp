@@ -3,7 +3,6 @@
 #include <filesystem>
 #include <ranges>
 #include <string>
-#include <strstream>
 #include <vector>
 
 #ifdef _WIN32
