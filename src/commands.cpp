@@ -1,12 +1,38 @@
-#include <string>
 #include "commands.h"
+#include <cstdlib>
+#include <filesystem>
+#include <ranges>
+#include <string>
+#include <strstream>
+#include <vector>
 
-const std::string execute_echo(const std::string& args){
+#ifdef _WIN32
+const char OS_PATHSEP(';');
+#else
+const char OS_PATHSEP(':');
+#endif
+
+std::string PATH = std::getenv("PATH");
+
+const std::string execute_echo(const std::string &args)
+{
     return args;
 }
 
-const std::string execute_type(const std::string& args){
-    if (COMMANDS.contains(args) | args=="exit")
+const std::string execute_type(const std::string &args)
+{
+    if (COMMANDS.contains(args) || args == "exit")
         return args + " is a shell builtin";
-    return args + ": not found";
+    else
+    {
+        std::stringstream dirnames{PATH};
+        std::string dirname;
+        while (std::getline(dirnames, dirname, OS_PATHSEP))
+        {
+            const std::filesystem::path executable_path{dirname + "/" + args};
+            if (std::filesystem::exists(executable_path))
+                return executable_path;
+        }
+        return args + ": not found";
+    }
 }
