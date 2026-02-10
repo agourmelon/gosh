@@ -2,13 +2,16 @@
 #include <array>
 #include <iostream>
 #include <string>
+#include <sys/wait.h>
+#include <unistd.h>
 
 int main()
 {
+    std::cout << std::unitbuf;
+    std::cerr << std::unitbuf;
+
     while (true)
     {
-        std::cout << std::unitbuf;
-        std::cerr << std::unitbuf;
 
         std::cout << PROMPT_START;
 
@@ -18,13 +21,43 @@ int main()
         const auto command_name = prompt.substr(0, first_word_end_pos);
         const auto args = prompt.substr(first_word_end_pos + 1);
         if (command_name == "exit")
-            break;
-        if (!COMMANDS.contains(command_name))
-            printf("%s: command not found\n", command_name.c_str());
+            return 0;
+        else if (BUILTINS.contains(command_name))
+        {
+            const auto answer = BUILTINS.at(command_name)(args);
+            printf("%s\n", answer.c_str());
+        }
+        else if (auto executable{find_executable_in_paths(command_name)})
+        {
+            pid_t pid = fork();
+            if (pid == 0)
+            {
+                std::vector<std::string> arg_list;
+                std::string arg;
+                std::istringstream args_stream(std::move(args));
+                while (args_stream >> arg)
+                {
+                    arg_list.emplace_back(arg);
+                }
+                auto args = arg_list | std::views::trasnform([](auto &argument)
+                                                             { return argument.data(); }) |
+                            std::ranges::to<std::vector<char *>>();
+                args.push_back(nullptr);
+
+                execvp(executable, args.data());
+
+                perror("execvp failed");
+                exit(1);
+            }
+            else
+            {
+                int status;
+                waitpid(pid, &status, 0);
+            }
+        }
         else
         {
-            const auto answer = COMMANDS.at(command_name)(args);
-            printf("%s\n", answer.c_str());
+            printf("%s: command not found\n", command_name.c_str());
         }
     }
 }

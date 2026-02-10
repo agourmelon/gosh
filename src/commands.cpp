@@ -5,8 +5,6 @@
 #include <string>
 #include <vector>
 
-namespace fs = std::filesystem;
-
 #ifdef _WIN32
 const char OS_PATHSEP(';');
 #else
@@ -39,7 +37,7 @@ const std::string execute_echo(const std::string &args)
 
 const std::string execute_type(const std::string &args)
 {
-    if (COMMANDS.contains(args) || args == "exit")
+    if (BUILTINS.contains(args) || args == "exit")
         return args + " is a shell builtin";
     if (auto executable_path{find_executable_in_paths(args)})
         return args + " is " + (*executable_path).c_str();
