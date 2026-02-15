@@ -36,6 +36,7 @@ int main()
                 std::vector<std::string> arg_list;
                 std::string arg;
                 std::istringstream args_stream(std::move(args));
+                arg_list.emplace_back(command_name);
                 while (args_stream >> arg)
                 {
                     arg_list.emplace_back(arg);
