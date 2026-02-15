@@ -45,7 +45,7 @@ int main()
                             std::ranges::to<std::vector<char*>>();
                 args.push_back(nullptr);
 
-                execvp(executable.value(), args.data());
+                execvp(executable.value().c_str(), args.data());
 
                 perror("execvp failed");
                 exit(1);
