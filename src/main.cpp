@@ -2,6 +2,7 @@
 #include <array>
 #include <iostream>
 #include <string>
+#include <ranges>
 #include <sys/wait.h>
 #include <unistd.h>
 
@@ -39,12 +40,12 @@ int main()
                 {
                     arg_list.emplace_back(arg);
                 }
-                auto args = arg_list | std::views::trasnform([](auto &argument)
-                                                             { return argument.data(); }) |
-                            std::ranges::to<std::vector<char *>>();
+                auto args = arg_list |
+                            std::views::transform([](auto &argument){ return argument.data(); }) |
+                            std::ranges::to<std::vector<char*>>();
                 args.push_back(nullptr);
 
-                execvp(executable, args.data());
+                execvp(executable.value(), args.data());
 
                 perror("execvp failed");
                 exit(1);
