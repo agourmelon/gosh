@@ -14,7 +14,7 @@ inline void ltrim(std::string &s)
     }));
 }
 
-inline std::pair<std::string, std::string>> split_prompt_into_command_and_args(std::string&& prompt)
+inline std::pair<std::string, std::string> split_prompt_into_command_and_args(std::string&& prompt)
 {
     ltrim(prompt);
     const std::size_t first_word_end_pos = prompt.find_first_of(" ");
