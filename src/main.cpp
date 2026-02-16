@@ -18,10 +18,10 @@ inline std::pair<std::string, std::string> split_prompt_into_command_and_args(st
 {
     ltrim(prompt);
     const std::size_t first_word_end_pos = prompt.find_first_of(" ");
+    if (first_word_end_pos == std::string::npos)
+        return {prompt, ""};
     const auto command_name = prompt.substr(0, first_word_end_pos);
-    std::string args = "";
-    if (prompt.begin() + first_word_end_pos != prompt.end())
-        args = prompt.substr(first_word_end_pos + 1);
+    const auto args = prompt.substr(first_word_end_pos + 1);
     return {command_name, args};
 }
 
