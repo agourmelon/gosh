@@ -5,6 +5,25 @@
 #include <ranges>
 #include <sys/wait.h>
 #include <unistd.h>
+#include <utility>
+
+inline void ltrim(std::string &s)
+{
+    s.erase(s.begin(), std::find_if(s.begin(), s.end(), [](unsigned char ch) {
+        return !std::isspace(ch);
+    }));
+}
+
+inline std::pair<std::string, std::string>> split_prompt_into_command_and_args(std::string&& prompt)
+{
+    ltrim(prompt);
+    const std::size_t first_word_end_pos = prompt.find_first_of(" ");
+    const auto command_name = prompt.substr(0, first_word_end_pos);
+    const auto args = "";
+    if (first_word_end_pos != prompt.end())
+        args = prompt.substr(first_word_end_pos + 1);
+    return command_name, args;
+}
 
 int main()
 {
@@ -18,9 +37,7 @@ int main()
 
         std::string prompt;
         std::getline(std::cin, prompt);
-        const std::size_t first_word_end_pos = prompt.find_first_of(" ");
-        const auto command_name = prompt.substr(0, first_word_end_pos);
-        const auto args = prompt.substr(first_word_end_pos + 1);
+        const auto [command_name, args] = split_prompt_into_command_and_args(std::move(prompt));
         if (command_name == "exit")
             return 0;
         else if (BUILTINS.contains(command_name))
