@@ -43,3 +43,11 @@ const std::string execute_type(const std::string &args)
         return args + " is " + (*executable_path).c_str();
     return args + ": not found";
 }
+
+const std::string execute_pwd(cons std::string &args)
+{
+    if (args!="") {
+        return "pwd does not take any arguments, you passed the following args:" + args;
+    }
+    return fs::current_path();
+}
