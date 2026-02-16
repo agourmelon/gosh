@@ -22,7 +22,7 @@ inline std::pair<std::string, std::string> split_prompt_into_command_and_args(st
     std::string args = "";
     if (prompt.begin() + first_word_end_pos != prompt.end())
         args = prompt.substr(first_word_end_pos + 1);
-    return command_name, args;
+    return {command_name, args};
 }
 
 int main()
