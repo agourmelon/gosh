@@ -16,6 +16,6 @@ const std::string execute_pwd(const std::string &args);
 using command_t = std::function<std::string(std::string)>;
 
 const std::unordered_map<std::string, command_t> BUILTINS = {
-    {"echo", execute_echo}, {"type", execute_type}, {"pwd": execute_pwd}};
+    {"echo", execute_echo}, {"type", execute_type}, {"pwd", execute_pwd}};
 
 std::optional<fs::path> find_executable_in_paths(const std::string &executable_name);

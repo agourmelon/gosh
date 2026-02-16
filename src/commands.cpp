@@ -44,7 +44,7 @@ const std::string execute_type(const std::string &args)
     return args + ": not found";
 }
 
-const std::string execute_pwd(cons std::string &args)
+const std::string execute_pwd(const std::string &args)
 {
     if (args!="") {
         return "pwd does not take any arguments, you passed the following args:" + args;
